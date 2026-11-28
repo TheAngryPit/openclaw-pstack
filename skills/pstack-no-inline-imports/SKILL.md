@@ -15,4 +15,4 @@ Cursor Team Kit shipped two always-on rules for TypeScript edits. OpenClaw has n
 
 For a review, list each inline import with its file and line from the diff. Search only the changed files for `import(`, `require(` and indented `import` statements, then confirm each hit in context. Leave a lazy `import()` that exists for code splitting or an optional dependency when the repo already uses that pattern on purpose, and name it as a repo decision instead of a defect. For an edit, hoist the import, run the project's linter and type check, and report the command and exit status.
 
-Use Fuller's `pstack-thermos` maintainability lens or `interrogate` when the same review needs more than this rule.
+Use `pstack-thermos` or Fuller's `interrogate` when the review needs more than this rule.
