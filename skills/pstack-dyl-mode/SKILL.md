@@ -13,6 +13,7 @@ Determine the user's intended result. Use the installed Fuller Pstack skill and 
 - Getting an existing PR merge-ready uses `pstack-dyl-ready-pr`.
 - Drafting review feedback uses `pstack-dyl-review`.
 - Any non-trivial change starts and ends with `pstack-principle-the-algorithm`.
+- A helper child for this mode starts from Fuller's `poteto-agent` brief with the [Dyl delegate brief](references/dyl-agent-brief.md) added to its task.
 
 For each failure, record the mechanism that caused it and the evidence before changing behavior. For a UI change, read the repo's UI conventions before editing and inspect the real surface after implementation. For features, identify existing primitives and establish expected behavior before adding new structure. For bug fixes, prove the failure and run the same check after fixing it. For PR work, continue on the existing PR and verify the exact head. Stop or redirect promptly when the user changes direction.
 
