@@ -1,0 +1,12 @@
+{
+  "id": "pstack-extras",
+  "name": "Pstack Extras",
+  "categories": [
+    "developer-tools"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
