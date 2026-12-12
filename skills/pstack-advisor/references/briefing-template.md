@@ -1,6 +1,6 @@
 # Advisor briefing
 
-Adapted from `advisor/skills/advisor/references/briefing-template.md` at Cursor plugins 8ecfb19. Fill every section. Quote evidence verbatim and summarize only narrative. Redact tokens, keys and `.env` values. Each consult is a fresh child, so fill every section fully and carry earlier verdicts forward.
+Adapted from `advisor/skills/advisor/references/briefing-template.md` at Cursor plugins 8ecfb19. Use only the parts that matter for this question. Redact credentials, personal identifiers and unrelated data before sharing evidence. Keep omissions visible.
 
 ```markdown
 ## Checkpoint
@@ -9,9 +9,9 @@ Adapted from `advisor/skills/advisor/references/briefing-template.md` at Cursor 
 
 ## User's request
 
-<the original request, verbatim>
+<the authorized task and acceptance criteria>
 
-<later constraints or corrections from the user, verbatim, in order>
+<relevant constraints and corrections in order>
 
 ## What has happened so far
 
@@ -27,7 +27,7 @@ Adapted from `advisor/skills/advisor/references/briefing-template.md` at Cursor 
 
 ## Current state
 
-<`git status --short` and `git diff --stat` output, files touched, anything half-done>
+<`git status --short` and `git diff --stat` for the assigned files only, plus unfinished work>
 
 ## Questions for the advisor
 
@@ -38,8 +38,4 @@ Adapted from `advisor/skills/advisor/references/briefing-template.md` at Cursor 
 ## What I need back
 
 <for example "a verdict and the single best next step", "confirm or refute hypothesis 2", or "anything I missed before I call this done">
-
-## Session to read
-
-<this session's key, or "not available">
 ```

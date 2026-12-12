@@ -1,6 +1,6 @@
 ---
 name: pstack-principle-the-algorithm
-description: "Apply Dylan Gattey's five-step engineering principle before designing a non-trivial change and again before delivery."
+description: "Use when applying Dylan Gattey’s five-step engineering principle. Question requirements, remove unnecessary work and simplify the remaining steps before optimizing or automating."
 user-invocable: true
 disable-model-invocation: true
 ---

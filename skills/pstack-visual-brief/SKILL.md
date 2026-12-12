@@ -1,6 +1,6 @@
 ---
 name: pstack-visual-brief
-description: "Use when a user wants documentation, a technical comparison or a PR evidence brief rendered through OpenClaw's native visualize or session dashboard."
+description: "Use when the user wants to see technical evidence, a comparison or PR findings in OpenClaw. Build a one-time visual in chat or update a requested session dashboard."
 user-invocable: true
 disable-model-invocation: true
 ---

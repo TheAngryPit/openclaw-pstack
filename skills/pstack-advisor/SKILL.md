@@ -1,20 +1,29 @@
 ---
 name: pstack-advisor
-description: "Use when the user asks for advisor mode or a second opinion from a stronger or different model at a decision, a stuck point or before a task is called done. Never enable it unasked."
+description: "Use when the user asks for an independent second opinion on a decision, a stuck fix or a proposed conclusion. Run repeated checkpoints only when the user asks for Advisor mode."
 user-invocable: true
 disable-model-invocation: true
 ---
 
 # Advisor
 
-Cursor's advisor plugin let the main model consult a stronger one at checkpoints, with hooks that tracked edits, logged each consult and nudged before the final reply. **Automatic triggering is not ported.** The nudge fired when a turn ended with edits and no consult. This add-on ships no runtime code, so nothing nudges you. Run that check yourself before the final reply of a task that changed logic or touched more than a couple of files. If `git status --short` or `git diff HEAD --stat` differs from the last logged consult and you are not ending on a question to the user, do the pre-completion consult, or say in one line that the change was trivial or that you are waiting on the user.
+A second opinion is a single consultation. Use repeated checkpoints only when the user explicitly asks for Advisor mode. The mode ends when disabled or when the conversation ends. This skill installs no hooks and starts no automatic work.
 
-Selecting this skill turns advisor mode on for this conversation only. It writes no state file, and a new or reset session starts with it off. A request to "get a second opinion" is a one-off consult and does not turn the mode on. Consult at these checkpoints and nowhere else, at most about four times a task:
+Use Fuller's `interrogate` for a branch review and `arena` for competing solutions. Use Advisor for a concrete question and an independent recommendation.
 
-- **Before a major decision.** You have a concrete plan and options in hand for an architecture choice, a hard-to-reverse or wide change, security-sensitive code or a request whose ambiguity changes the work. One consult covers the plan.
-- **When stuck.** The same failure after two real fix attempts, behavior you cannot explain, or a workaround you are about to add, such as a retry loop, a `sleep`, a broad catch, a skipped test or a disabled check.
-- **Before declaring done, and on request.** Once before the final summary, with what you verified and how. The user can also ask what the advisor thinks at any time.
+## When to ask
 
-To consult, fill the [briefing template](references/briefing-template.md) with verbatim evidence and no secrets. Plan one child from the [advisor brief](references/advisor-brief.md) with `pstack_route` role `hardest tasks`, or with the exact available model ID the user named as the explicit selection. Do not invent a model slug. If routing resolves to your own model, say the consult is a same-model second opinion and not a stronger model. Spawn it as a collector with `collect: true`, because you need the verdict this turn, and collect it with `agents_wait` and `awaitResults: true`. A collector is one-shot, so each consult is a fresh child and the briefing carries the earlier verdicts. Read-only is prompt-enforced, so check `git status` for stray changes afterward.
+- **Decision.** Brief the advisor once you can describe the options, evidence and consequences of a consequential choice.
+- **Stuck.** Consult after two unsuccessful fixes, before adding a workaround, or when the observed behavior contradicts the working explanation.
+- **Completion.** In Advisor mode, check whether meaningful edits followed the last consultation. If so, include the final test results and remaining uncertainty in one last brief before claiming success.
 
-Act on the verdict. `proceed` means go. `proceed with changes` means make them unless they conflict with the user's instructions or facts you verified, and say which you skipped. `stop` means rethink or take the disagreement to the user. You stay accountable, and the advisor is a second opinion. Answer one request for more information, then stop. Report each consult in one or two lines with the verdict, its summary and what you did, and append the full text verbatim to `.audit/advisor-log.md` with the head and diff stat. Keep the log uncommitted. When you show the advisor's text, quote it verbatim with attribution, as Fuller's delivery rule requires.
+Combine related questions. Aim for at most four consultations per task. If the user asks for a single opinion, stop after that answer.
+
+## How to consult
+
+1. Fill the [briefing template](references/briefing-template.md) with the smallest authorized evidence set. Remove secrets and unrelated private context. Check model, provider, cost and data permissions before sharing anything.
+2. Follow Fuller's `pstack_route` with `hardest tasks`, respecting a user-selected model and the available routes. Use the [advisor brief](references/advisor-brief.md) for one read-only child. If only a same-model opinion is available, label it accurately. If the user required another model, report the gap.
+3. For an in-turn consultation, use the native collector contract where supported (`collect: true` and `agents_wait` with `awaitResults: true`). Confirm a completed result. An accepted task alone is pending. A follow-up can clarify one missing piece within the original scope.
+4. Check the recommendation against the evidence. Report the verdict, what it changed and any disagreement. Follow Fuller's attribution rules for routed prose. Advice grants no extra authority to act.
+
+Keep the consultation in the conversation. Only write a local record if requested, using an agreed location and a redacted summary.

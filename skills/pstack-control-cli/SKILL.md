@@ -1,6 +1,6 @@
 ---
 name: pstack-control-cli
-description: "Use when driving or profiling a local CLI or TUI, including startup, prompts, hangs, responsiveness and memory behavior."
+description: "Use when driving or profiling a local CLI or TUI. Check startup time, interactive prompts, keyboard input, hangs, responsiveness and memory use with a real terminal."
 user-invocable: true
 disable-model-invocation: true
 ---

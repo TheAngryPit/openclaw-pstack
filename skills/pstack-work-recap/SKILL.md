@@ -1,6 +1,6 @@
 ---
 name: pstack-work-recap
-description: "Use when summarizing an author's delivered Git work for a requested time range or preparing a short weekly engineering recap."
+description: "Use when summarizing an author’s Git work across repositories for a date range. Separate shipped changes from work still on a branch and deduplicate commits across refs."
 user-invocable: true
 disable-model-invocation: true
 ---

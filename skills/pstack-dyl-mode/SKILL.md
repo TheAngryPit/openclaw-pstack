@@ -1,20 +1,25 @@
 ---
 name: pstack-dyl-mode
-description: "Use Dyl Stack's engineering approach for one task in OpenClaw. Select the Fuller Pstack playbook, apply The Algorithm and verify the result."
+description: "Use when the user asks for Dyl Mode. Apply Dyl’s engineering principles to one Fuller task, bound review passes and draft concise feedback for each pull request."
 user-invocable: true
 disable-model-invocation: true
 ---
 
 # Dyl Mode
 
-Determine the user's intended result. Use the installed Fuller Pstack skill and the playbook it documents for the task. Reuse its principles, requirements, role selection and proof rules. If the base skill or a required tool is unavailable, identify the missing step and retain any independent work.
+Name the result the user wants. Read the installed Fuller Pstack contract and the selected route. Follow its permissions, ownership, reviewer selection and proof requirements. If the route is unavailable, name the gap and keep independently verified work.
 
-- Figma frame implementation uses `pstack-build-figma`.
-- Getting an existing PR merge-ready uses `pstack-dyl-ready-pr`.
-- Drafting review feedback uses `pstack-dyl-review`.
-- Any non-trivial change starts and ends with `pstack-principle-the-algorithm`.
-- A helper child for this mode starts from Fuller's `poteto-agent` brief with the [Dyl delegate brief](references/dyl-agent-brief.md) added to its task.
+## Implementation
 
-For each failure, record the mechanism that caused it and the evidence before changing behavior. For a UI change, read the repo's UI conventions before editing and inspect the real surface after implementation. For features, identify existing primitives and establish expected behavior before adding new structure. For bug fixes, prove the failure and run the same check after fixing it. For PR work, continue on the existing PR and verify the exact head. Stop or redirect promptly when the user changes direction.
+- For a nontrivial change, apply `pstack-principle-the-algorithm` before editing and again when checking the result. Name the decision each principle changed.
+- For a selected Figma node use `pstack-build-figma`. Read the project’s UI conventions and inspect the actual surface after the change.
+- Look for an existing primitive before adding structure. Reproduce a defect, identify its cause and repeat the same check after the fix.
+- When Fuller calls for an implementation delegate, add the [Dyl brief](references/dyl-agent-brief.md) to its `poteto-agent` task.
 
-Finish with what changed, the evidence, and any remaining decision. Cite each applied principle through the concrete choice it changed. Apply this mode to the task that invoked it.
+## Pull requests
+
+Use Fuller's `babysit` in `drive` mode when asked to bring an existing PR to merge-ready. Keep the existing owner. In Dyl Mode, stop after four unsuccessful review passes. If a required automated review has yet to register, cap that wait at 30 minutes from the later of the last push and marking ready. Respect any shorter limit in the base workflow. Return pending checks and the current head when the wait ends. Landing belongs to `shipping`.
+
+For review, use Fuller's `interrogate`. If the user only wants a draft from existing review evidence, format that evidence and identify any gaps. After the required report, give one paste-ready draft per PR with the verdict, exact head and up to seven distinct requests. For each, include the changed file and line, observed impact and requested change. Keep the full findings and attribution available. Leave the drafts with the user.
+
+Finish with what changed, what you verified and any remaining decision. This mode ends with the task.

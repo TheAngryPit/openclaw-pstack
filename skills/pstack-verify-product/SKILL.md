@@ -1,6 +1,6 @@
 ---
 name: pstack-verify-product
-description: "Drive an existing compile check, browser smoke suite or interactive UI check on the exact revision under verification."
+description: "Use when exercising a product change on a specific revision. Run the existing compiler checks, browser smoke tests or interactive UI checks and capture the observed results."
 user-invocable: true
 disable-model-invocation: true
 ---

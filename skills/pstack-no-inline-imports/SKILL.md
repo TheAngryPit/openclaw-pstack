@@ -1,18 +1,16 @@
 ---
 name: pstack-no-inline-imports
-description: "Use when writing or reviewing TypeScript or JavaScript modules that must keep imports at the top of the file, with exhaustive switches over unions and enums."
+description: "Use when reviewing or editing JavaScript and TypeScript imports. Keep static dependencies at module scope while preserving deliberate lazy loading and avoiding runtime cycles."
 user-invocable: true
 disable-model-invocation: true
 ---
 
 # No inline imports
 
-Cursor Team Kit shipped two always-on rules for TypeScript edits. OpenClaw has no always-on rule, and this add-on runs no code, so nothing applies them for you. Select this skill when you write or review a module, or ask the repository owner to put the rule in the repo's own AGENTS.md if it should be standing.
+Check the changed modules for `import(`, `require(` and nested imports. Inspect each hit in context, including type annotations and interface fields. Ignore string literals, examples and generated output.
 
-**Exhaustive switches.** Fuller's `typescript-best-practices` already requires the rule: a switch over a discriminated union or enum ends in a `never` check, so a new variant fails compilation until it is handled. Apply that route's Exhaustiveness row and `type-system-discipline` as written. This skill adds nothing to it.
+Move static dependencies to the module header. Use `import type` for type-only dependencies. If moving an import would introduce a cycle, first try moving the shared dependency to its owning module. If the cycle is unavoidable, document the specific dependency at the exception.
 
-**Imports stay at the top.** Place every import at the top of the module. Do not write `import()` or `require()` inside a function body, an `import("x").Type` annotation, or an inline type on an interface field. Import types with `import type` at the top. The only exception is a strict circular-dependency reason, and it is documented at the line that needs it with the cycle it breaks. Prefer breaking the cycle at its cause by moving the shared piece into its own module.
+Check load timing before changing a dynamic import. Turning an optional dependency into a mandatory one or pulling a lazy chunk into startup changes the product. Flag those cases for a decision under the repository’s loading policy.
 
-For a review, list each inline import with its file and line from the diff. Search only the changed files for `import(`, `require(` and indented `import` statements, then confirm each hit in context. Leave a lazy `import()` that exists for code splitting or an optional dependency when the repo already uses that pattern on purpose, and name it as a repo decision instead of a defect. For an edit, hoist the import, run the project's linter and type check, and report the command and exit status.
-
-Use `pstack-thermos` or Fuller's `interrogate` when the review needs more than this rule.
+For a review, return the file, line, impact and proposed change for each hit that needs work. For an edit, run the project’s linter and type check, plus a loading or bundling check when relevant. Report the observed results. Use Fuller’s `typescript-best-practices` for exhaustive switches.

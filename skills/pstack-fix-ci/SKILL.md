@@ -1,18 +1,18 @@
 ---
 name: pstack-fix-ci
-description: "Use when the authorized owner of a PR branch wants failing PR checks diagnosed, fixed at their cause, pushed and re-checked until the required checks are green at the exact head."
+description: "Use when the authorized branch owner needs to repair a failed PR check. Reproduce the first actionable error, fix its cause and verify the checks on the new head."
 user-invocable: true
 disable-model-invocation: true
 ---
 
-# Fix CI
+# Fix CI as branch owner
 
-Fuller's `babysit` diagnoses CI and hands the fix to the branch owner. This skill is that owner's fixing loop, covering Cursor Team Kit's fix-ci and loop-on-ci. It runs only when you are the sole writer of the PR branch and the task grants local-change authority, plus `pr` authority to push the task PR. A coordinator, a babysitter or another lane never pushes onto an owner's branch. Send them the diagnosis with `sessions_send` and stop. Resolve the forge once, then record the PR, its actual base and the exact head.
+Start with the diagnosis from Fuller’s `babysit` or read the current PR checks through the approved forge. Confirm the repository, actual base, failing head, branch owner and worktree. Only the assigned writer with permission to edit this branch can apply a fix. Otherwise return the diagnosis to the owner.
 
-1. Read all attached checks with the forge tool, or `gh pr checks --json name,bucket,state,workflow,link` through approved exec. This list is the source of truth, because `gh run list` covers only GitHub Actions. Read it before waiting. For pending checks plan a CI watcher child from the [ci-watcher brief](references/ci-watcher-brief.md), spawn it as an announcing child and collect it under Fuller's bounded-wait handoff. Do not poll or sleep in this session, and hand off when the wait ends with the child pending. Unattended continuation stays BLOCKED.
-2. Classify each failure before you change code, as `babysit` does. A plausible flake or infrastructure failure earns at most one authorized fresh build, reported as flake evidence. The same failure twice means reclassify and read the child logs. A failure outside the diff, such as a stale base or a failure already fixed on trunk, is not fixed in this PR. Integrate the actual base with `pstack-fix-merge-conflicts` when you own the branch, otherwise report the needed rebase to its owner. Only a failure in the diff's own code gets a fix commit.
-3. Take one failure cause at a time, starting with the first actionable error. Reproduce the failing command locally on the same surface, find the mechanism with Fuller's `bug-fix` steps and fix it there with the smallest safe change. Use a red-first test when a cheap local one exists. Do not use `--no-verify`, skip or weaken a check, or loosen a gate or allowlist. Fuller's `autopilot-full` needs verifier proof and a countersign for those.
-4. Before each push run the failing check's own command and the applicable repo checks on the committed head. Stage scoped files and keep hooks on. Push a new commit to the task PR only. A force update after a rebase needs the exact-head lease on your last pushed SHA and the approval Fuller requires. Read back the pushed head, then read the whole check set again at that head, because the set can change after a push.
-5. Repeat from step 1. If the same failure returns at the next head, stop, reclassify it and report instead of trying a third fix of the same shape.
+1. Match the failed job to the current head. On GitHub, when the CLI is the approved forge tool, use `gh pr checks <PR> --json name,bucket,state,workflow,link`. For a failed Actions job, read the first actionable error with `gh run view <run-id> --log-failed`. Use the linked provider for other checks. Include only relevant, redacted excerpts in reports.
+2. Isolate the cause. Hand a base conflict to `pstack-fix-merge-conflicts` in the owner’s worktree. For unrelated infrastructure or a possible flake follow Fuller's retry limits. Keep unrelated failures out of the patch.
+3. Reproduce the failure on the same runtime and surface. Follow `bug-fix` for the cause in this diff. Add a regression test where practical. Keep hooks, checks, gates and allowlists intact.
+4. Rerun the failing command and relevant repo checks. Stage only the intended changes. If push authority is absent, give the owner the tested local result and stop. Otherwise verify the remote head is still the expected one before pushing a new commit to this PR.
+5. Read the new head and all attached checks from the forge. Pending checks go back to the existing `babysit` owner or Fuller's read-only PR watch. Do not start a parallel watcher. If the same failure returns, reclassify it before another attempt. Report repeated failures instead of repeating an ineffective patch.
 
-Stop when the required checks are green at the exact head. Merge and auto-merge belong to `shipping`, review threads to `babysit`. Return the PR URL, the primary failing check and its root error, each fix in order with its commit, any flake evidence, the check status at the exact head and the next owner action.
+Return the PR, root cause, fix commits, commands and exit statuses, checks at the current head and what remains pending. Call CI green only when all required checks have passed there. Reviews and landing stay with Fuller.
