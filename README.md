@@ -2,7 +2,7 @@
 
 Pstack Extras adds 16 skills to [Fuller Stack’s Pstack](https://github.com/fuller-stack-dev/openclaw-pstack). Use them when you have a Figma frame to implement, a failing check to fix on your own branch, or a PR to explain to someone who wants to see what changed.
 
-## In the next version
+## What the agent can choose
 
 Ask for a Figma implementation, CLI check, learning plan, import review, PR walkthrough, product verification, visual brief or work recap in ordinary language. The agent can select those eight skills when they are eligible. You can still choose any of the sixteen by name.
 
@@ -14,12 +14,12 @@ Install [Fuller’s base](https://clawhub.ai/fuller-stack-dev/plugins/openclaw-p
 
 ```sh
 openclaw plugins install clawhub:@fuller-stack-dev/openclaw-pstack@1.3.0
-openclaw plugins install clawhub:@theangrypit/openclaw-pstack-extras@0.4.1
+openclaw plugins install clawhub:@theangrypit/openclaw-pstack-extras@0.5.0
 ```
 
-Review any capability prompt before accepting it. Follow the installer’s reload instructions. In a new session, select a skill by name in the picker. You can also check discovery with `openclaw skills info pstack-pr-walkthrough`.
+Review any capability prompt before accepting it. Follow the installer’s reload instructions. Start a new session after the update. You can also check discovery with `openclaw skills info pstack-pr-walkthrough`.
 
-For example, select `pstack-pr-walkthrough` and ask “Show me what changed in PR 42. Group mechanical edits together and keep the walkthrough local.”
+For example, ask “Show me what changed in PR 42. Group mechanical edits together and keep the walkthrough local.”
 
 Extras ships instructions and reference files. It registers no runtime tools, agents, hooks, scheduled jobs or model providers. Each workflow uses the tools and permissions of your session.
 

@@ -1,5 +1,5 @@
 {
   "name": "pstack-extras",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "16 optional skills for Fuller Stack’s Pstack in OpenClaw. Build from Figma, test a CLI, fix failing checks as branch owner and turn a PR into a visual walkthrough."
 }
