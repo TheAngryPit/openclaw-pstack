@@ -2,7 +2,7 @@
 name: pstack-verify-product
 description: "Use when exercising a product change on a specific revision. Run the existing compiler checks, browser smoke tests or interactive UI checks and capture the observed results."
 user-invocable: true
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Verify product behavior

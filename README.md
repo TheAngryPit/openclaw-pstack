@@ -1,6 +1,12 @@
 # Pstack Extras for OpenClaw
 
-Pstack Extras adds 16 manual skills to [Fuller Stack’s Pstack](https://github.com/fuller-stack-dev/openclaw-pstack). Use them when you have a Figma frame to implement, a failing check to fix on your own branch, or a PR to explain to someone who wants to see what changed.
+Pstack Extras adds 16 skills to [Fuller Stack’s Pstack](https://github.com/fuller-stack-dev/openclaw-pstack). Use them when you have a Figma frame to implement, a failing check to fix on your own branch, or a PR to explain to someone who wants to see what changed.
+
+## In the next version
+
+Ask for a Figma implementation, CLI check, learning plan, import review, PR walkthrough, product verification, visual brief or work recap in ordinary language. The agent can select those eight skills when they are eligible. You can still choose any of the sixteen by name.
+
+Advisor, continual learning, Dyl mode, CI repair, merge conflict repair, plugin submission, The Algorithm and Thermos remain manual. Selecting a skill grants no permission to push, publish or change accounts.
 
 ## Install
 

@@ -2,7 +2,7 @@
 name: pstack-learning-path
 description: "Use when planning or reviewing a course of practice. Set achievable milestones, exercises and observable pass criteria, then adjust the plan based on completed work."
 user-invocable: true
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Learning path and retrospective

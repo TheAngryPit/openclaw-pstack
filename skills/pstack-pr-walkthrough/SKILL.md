@@ -2,7 +2,7 @@
 name: pstack-pr-walkthrough
 description: "Use when the user wants a local, interactive HTML walkthrough of a pull request. Group the changes by behavior and tie the review checkpoints to the exact commit."
 user-invocable: true
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # PR Walkthrough

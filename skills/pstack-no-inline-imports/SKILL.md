@@ -2,7 +2,7 @@
 name: pstack-no-inline-imports
 description: "Use when reviewing or editing JavaScript and TypeScript imports. Keep static dependencies at module scope while preserving deliberate lazy loading and avoiding runtime cycles."
 user-invocable: true
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # No inline imports

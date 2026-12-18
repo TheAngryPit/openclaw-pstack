@@ -2,7 +2,7 @@
 name: pstack-build-figma
 description: "Use when implementing a specific Figma node. Map it to existing components and design tokens, then capture the running UI for comparison with the source frame."
 user-invocable: true
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Build Figma
