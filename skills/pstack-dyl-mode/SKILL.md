@@ -18,8 +18,13 @@ Name the result the user wants. Read the installed Fuller Pstack contract and th
 
 ## Pull requests
 
-Use Fuller's `babysit` in `drive` mode when asked to bring an existing PR to merge-ready. Keep the existing owner. In Dyl Mode, stop after four unsuccessful review passes. If a required automated review has yet to register, cap that wait at 30 minutes from the later of the last push and marking ready. Respect any shorter limit in the base workflow. Return pending checks and the current head when the wait ends. Landing belongs to `shipping`.
+- **Draft only.** Use the supplied evidence. Attribute each report to its author and revision. Keep a confirmed blocking defect separate from optional advice. Identify gaps. Never imply a new review ran.
+- **Quick review.** Use Fuller’s `interrogate` with its required checks. Follow a changed caller, defaults and user-visible failures. Prefer a concrete request over a speculative redesign.
+- **Deep review, when requested.** Apply the eligible `pstack-thermos` briefs to those same reviewers. Verify the real Bugbot result for that head. Name any missing reviewer, permission or result and mark deep coverage incomplete. Never substitute another opinion or start duplicate reviews.
+- **Merge readiness.** Use Fuller’s `babysit` in `drive` only when asked to bring the PR to readiness. Keep its owner. Require a ready, mergeable PR without conflicts, unresolved threads or missing, pending or failed applicable checks, including advisory CI. Confirm review on the current head. Stop after four unsuccessful passes. For an unregistered required automated review, wait at most 30 minutes from the later of last push and marking ready. Respect shorter native limits. Return outstanding checks and the exact head. Only separately authorized `shipping` can land it.
 
-For review, use Fuller's `interrogate`. If the user only wants a draft from existing review evidence, format that evidence and identify any gaps. After the required report, give one paste-ready draft per PR with the verdict, exact head and up to seven distinct requests. For each, include the changed file and line, observed impact and requested change. Keep the full findings and attribution available. Leave the drafts with the user.
+On a new head, recheck the diff, findings, reviews and checks. Keep stale evidence attributed to its original revision.
+
+After the required report, use the eligible `pstack-pr-walkthrough` § Review evidence for the paste-ready verdict. If unavailable, keep the full findings and still draft one short verdict per PR with its supplied revision, severity, attributed evidence, gaps and up to seven distinct requests. Never post or approve on the strength of a review request.
 
 Finish with what changed, what you verified and any remaining decision. This mode ends with the task.

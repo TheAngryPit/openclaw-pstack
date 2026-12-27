@@ -14,7 +14,7 @@ Install [Fuller’s base](https://clawhub.ai/fuller-stack-dev/plugins/openclaw-p
 
 ```sh
 openclaw plugins install clawhub:@fuller-stack-dev/openclaw-pstack@1.3.0
-openclaw plugins install clawhub:@theangrypit/openclaw-pstack-extras@0.5.0
+openclaw plugins install clawhub:@theangrypit/openclaw-pstack-extras@0.5.1
 ```
 
 Review any capability prompt before accepting it. Follow the installer’s reload instructions. Start a new session after the update. You can also check discovery with `openclaw skills info pstack-pr-walkthrough`.
@@ -33,7 +33,7 @@ Extras ships instructions and reference files. It registers no runtime tools, ag
 | Test a running product | `pstack-verify-product` | Compile results, smoke tests and evidence from the UI |
 | Exercise a CLI or TUI | `pstack-control-cli` | A terminal interaction with observed prompts, timings and exit status |
 | Keep imports at module scope | `pstack-no-inline-imports` | A check for inline imports and changes to load timing |
-| Explain a PR | `pstack-pr-walkthrough` | A local HTML walkthrough tied to one commit |
+| Explain a PR | `pstack-pr-walkthrough` | A verdict or reviewer brief tied to one commit, with local HTML on request |
 | Fix a failing check you own | `pstack-fix-ci` | A reproduction, a scoped repair and a check of the new head |
 | Resolve conflicts on your branch | `pstack-fix-merge-conflicts` | A tested local integration with no push |
 | Add Thermos to a review | `pstack-thermos` | Extra questions for Fuller’s existing reviewers about developer workflows and structural alternatives |
@@ -43,6 +43,12 @@ Extras ships instructions and reference files. It registers no runtime tools, ag
 | Plan practice and review progress | `pstack-learning-path` | Milestones, exercises and an updated plan after practice |
 | Summarize delivered work | `pstack-work-recap` | A Git recap by author, repository and date range |
 | Present technical evidence | `pstack-visual-brief` | An inline visualization or a requested session dashboard where supported |
+
+## Reports and reviews
+
+“Check whether we can triage incoming reports and reproduce them without turning anything on.” Use Fuller’s **Benny** readiness check in `pstack/native/automation/benny.md`. It distinguishes manual investigation from recurring intake. For optional events, locate `skills/pstack/scripts/automation.mjs` from the installed Fuller plugin root or `scripts/automation.mjs` from the directory containing its native `pstack/SKILL.md`. Run `benny-check` before `benny-plan` with the authorized configuration and observed capabilities for each phase. A valid triage configuration can still lack reproduction tools. Both plans must remain disabled and have delivery set to `none`. Preparing a plan grants no access and starts no watcher.
+
+For a short PR draft from existing comments or a two-angle review plan, ask in ordinary language. The PR walkthrough guide supplies the evidence format without generating HTML. A deep Dyl review checks for a current Bugbot result and uses Thermos with Fuller’s existing reviewers. A missing result leaves the review incomplete.
 
 ## Already using Extras?
 
