@@ -1,12 +1,12 @@
 # Pstack Extras for OpenClaw
 
-Pstack Extras adds 16 skills to [Fuller Stack’s Pstack](https://github.com/fuller-stack-dev/openclaw-pstack). Use them when you have a Figma frame to implement, a failing check to fix on your own branch, or a PR to explain to someone who wants to see what changed.
+Pstack Extras adds 18 skills to [Fuller Stack’s Pstack](https://github.com/fuller-stack-dev/openclaw-pstack). Use them when you have a Figma frame to implement, a failing check to fix on your own branch, or a PR to explain to someone who wants to see what changed.
 
 ## What the agent can choose
 
-Ask for a Figma implementation, CLI check, learning plan, import review, PR walkthrough, product verification, visual brief or work recap in ordinary language. The agent can select those eight skills when they are eligible. You can still choose any of the sixteen by name.
+Ask for a Figma implementation, CLI check, learning plan, import review, PR walkthrough, product verification, visual brief or work recap in ordinary language. The agent can select those eight skills when they are eligible. You can still choose any of the eighteen by name.
 
-Advisor, continual learning, Dyl mode, CI repair, merge conflict repair, plugin submission, The Algorithm and Thermos remain manual. Selecting a skill grants no permission to push, publish or change accounts.
+No Prose, Reframe, advisor, continual learning, Dyl mode, CI repair, merge conflict repair, plugin submission, The Algorithm and Thermos remain manual. Selecting a skill grants no permission to push, publish or change accounts.
 
 ## Install
 
@@ -14,7 +14,7 @@ Install [Fuller’s base](https://clawhub.ai/fuller-stack-dev/plugins/openclaw-p
 
 ```sh
 openclaw plugins install clawhub:@fuller-stack-dev/openclaw-pstack@1.3.0
-openclaw plugins install clawhub:@theangrypit/openclaw-pstack-extras@0.5.1
+openclaw plugins install clawhub:@theangrypit/openclaw-pstack-extras@0.6.0
 ```
 
 Review any capability prompt before accepting it. Follow the installer’s reload instructions. Start a new session after the update. You can also check discovery with `openclaw skills info pstack-pr-walkthrough`.
@@ -27,6 +27,8 @@ Extras ships instructions and reference files. It registers no runtime tools, ag
 
 | You want to… | Select | What you get |
 | --- | --- | --- |
+| Audit agent instructions | `pstack-no-prose` | Tested replacements and, when authorized, blinded comparisons using Fuller’s Eval |
+| Learn the vocabulary for a problem | `pstack-reframe` | Ranked terms, checked sources and a rewritten brief |
 | Build a selected Figma node | `pstack-build-figma` | A mapping to existing components and captures ready for Fuller’s visual comparison |
 | Work in Dylan Gattey’s style | `pstack-dyl-mode` | Dyl’s engineering checks, bounded review passes and a short draft for each PR |
 | Simplify a design before automating it | `pstack-principle-the-algorithm` | A five-step pass before implementation and again before delivery |
@@ -62,6 +64,7 @@ The [Fuller 1.3.0 workflows](https://github.com/fuller-stack-dev/openclaw-pstack
 
 | Original | What we adapted |
 | --- | --- |
+| Lauren Tan’s [Pstack](https://github.com/cursor/plugins/tree/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills) ([MIT](LICENSE.pstack)) | No Prose and Reframe until Fuller provides native routes |
 | Dylan Gattey’s [Dyl Stack](https://github.com/cursor/plugins/tree/c6a1d764ee9eb0308ee099e17c04e566c76128b9/dyl-stack) | Figma, Dyl Mode, delegate brief, PR draft format and The Algorithm |
 | [Cursor Team Kit](https://github.com/cursor/plugins/tree/c6a1d764ee9eb0308ee099e17c04e566c76128b9/cursor-team-kit) | Product and CLI tests, work recap, CI fixes, conflict resolution and the import rule |
 | `thermos`, `advisor` and `continual-learning` | Review questions, consultation checkpoints and incremental memory review |
